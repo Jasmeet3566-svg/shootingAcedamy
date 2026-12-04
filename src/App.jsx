@@ -57,6 +57,23 @@ const coaches = [
     ],
   },
 ]
+const academyGalleryImages = [
+  'WhatsApp Image 2026-12-04 at 12.11.29.jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.36.jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.37 (1).jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.37 (2).jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.37.jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.38 (1).jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.38 (2).jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.38 (3).jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.38.jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.39 (1).jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.39 (2).jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.39 (3).jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.39.jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.40 (1).jpeg',
+  'WhatsApp Image 2026-12-04 at 12.11.40.jpeg',
+].map((filename) => `/explore/${encodeURIComponent(filename)}`)
 const academyUpdates = [
   {
     keyword: 'Blog',
@@ -451,6 +468,9 @@ function App() {
               <a href="#programs" onClick={() => setIsMenuOpen(false)}>
                 Programs
               </a>
+              <a href="#explore" onClick={() => setIsMenuOpen(false)}>
+                Explore
+              </a>
               <a href="#updates" onClick={() => setIsMenuOpen(false)}>
                 Blogs &amp; News
               </a>
@@ -469,20 +489,17 @@ function App() {
 
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="kicker">Precision. Discipline. Confidence.</p>
-            <h1>Train Like Every Shot Counts.</h1>
-            <p>
-              Build elite marksmanship with certified instructors, structured range sessions,
-              and measurable performance tracking.
-            </p>
+            <h1>Build Your Journey Towards Excellence...</h1>
             <div className="hero-actions">
-              <a className="btn btn-primary" href="#admissions">
-                Book Intro Session
-              </a>
-              <a className="btn btn-ghost" href="#programs">
-                Show Program Details
+              <button type="button" className="btn btn-primary" onClick={openTrialFlowFromCta}>
+                Book Free Trial
+              </button>
+              <a className="btn btn-ghost" href="#explore">
+                Explore Academy
               </a>
             </div>
+            <h2 className="hero-subheading">Professional 10m Air Pistol &amp; Air Rifle Training in Sector 55, Noida.</h2>
+            <p className="hero-location">D-94B, Sector 55, Noida, Uttar Pradesh</p>
           </div>
 
           <aside className="hero-carousel" aria-label="Academy image gallery">
@@ -527,6 +544,12 @@ function App() {
           <p className="kicker">Our Programs</p>
           <h2>Find The Right Training Path</h2>
         </div>
+        <p className="muted">
+          Trinetra Sports Shooting Academy in Sector 55 is a shooting range in Noida offering
+          supervised 10m air pistol and air rifle training. Join beginner-friendly shooting
+          classes in Noida with dedicated air pistol and air rifle coaching. Looking for
+          shooting classes near you? Book an introductory session with our coaching team.
+        </p>
         <div className="programs-overview-grid">
           <article className="program-card">
             <h3>Beginner Program</h3>
@@ -544,6 +567,24 @@ function App() {
             <h3>Special Programs</h3>
             <p>School programs, holiday camps, corporate &amp; group sessions.</p>
           </article>
+        </div>
+      </section>
+
+      <section className="section programs-overview" id="explore" aria-label="Explore the academy">
+        <div className="section-head">
+          <p className="kicker">Explore</p>
+          <h2>Academy Gallery</h2>
+        </div>
+        <div className="academy-gallery-grid">
+          {academyGalleryImages.map((image, index) => (
+            <figure className="academy-gallery-item" key={image}>
+              <img
+                src={image}
+                alt={`Trinetra Sports Shooting Academy training photo ${index + 1}`}
+                loading="lazy"
+              />
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -586,13 +627,13 @@ function App() {
             <h2>See The Training Spirit In Action</h2>
           </div>
           <div className="video-frame">
-            <iframe
-              src="https://www.youtube.com/embed/Zw4XRD3hoNg"
-              title="Shooting academy intro video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            ></iframe>
+            <video
+              src="/explore/WhatsApp%20Video%202026-12-04%20at%2012.11.36.mp4"
+              title="Trinetra Sports Shooting Academy training video"
+              controls
+              playsInline
+              preload="metadata"
+            />
           </div>
         </section>
 
@@ -849,7 +890,7 @@ function App() {
           <div className="footer-newsletter">
             <p className="footer-brand">Trinetra Sports Shooting Academy</p>
             <p className="footer-intro">
-              Get training updates, upcoming batch details, and academy news in your inbox.
+              Join Best Shooting Academy in Noida | Shooting Range in Delhi NCR
             </p>
             <form className="newsletter-form" action={`mailto:${trialNotificationEmail}`} method="get">
               <label className="sr-only" htmlFor="footer-email">Email address</label>
@@ -883,7 +924,7 @@ function App() {
               <h3>Socials</h3>
               <div className="footer-socials">
                 <a href="https://www.instagram.com/trinetrashootingacademy26" target="_blank" rel="noreferrer">Instagram</a>
-                <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook</a>
+                <a href="https://www.facebook.com/share/1AHnoagTBG/" target="_blank" rel="noreferrer">Facebook</a>
                 <a href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube</a>
               </div>
             </div>
